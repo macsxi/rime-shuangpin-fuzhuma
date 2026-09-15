@@ -40,7 +40,7 @@ menu:
   page_size: 6 #候选项数
   
 style:
-  horizontal: false #横排为true
+  horizontal: true #横排为true
 
 punctuator:
   full_shape:
