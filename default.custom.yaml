@@ -1,5 +1,6 @@
 patch:
   "schema_list/+":
+    - schema: moqi_wan_zrm
     - schema: my_tiger
   style:
     horizontal: true #横排为true
