@@ -1,0 +1,76 @@
+# my_tiger.schema.yaml
+# 个人虎码方案：只新增，不修改上游文件
+schema:
+  schema_id: my_tiger
+  name: 虎码（个人）
+  version: "1.0"
+  author:
+    - your-name
+  description: |
+    独立虎码方案，使用 personal/ 下的码表。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [中文, 英文]
+  - name: full_shape
+    states: [半角, 全角]
+  - name: ascii_punct
+    states: [中文标点, 英文标点]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  initials: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+  max_code_length: 4
+  auto_select: false
+  # 想自动上屏再加：
+  # auto_select: true
+  # auto_select_pattern: ^[a-z]{4}$
+
+translator:
+  dictionary: my_tiger
+  enable_charset_filter: false   # 虎码大字集；要常用字过滤改成 true
+  enable_sentence: false         # 形码不做整句
+  enable_completion: true        # 支持简码/前缀
+  enable_user_dict: true
+  user_dict: my_tiger_user
+  db_class: tabledb
+  spelling_hints: 0              # 想显示编码提示可改 4
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+  bindings:
+    # 可选：分号/引号选第 2/3 候选；若和标点冲突就删掉
+    - { when: has_menu, accept: semicolon, send: 2 }
+    - { when: has_menu, accept: apostrophe, send: 3 }
+
+menu:
+  page_size: 9
+style:
+  horizontal: true

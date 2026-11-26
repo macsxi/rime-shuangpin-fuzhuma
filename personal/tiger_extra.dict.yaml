@@ -1,0 +1,12 @@
+name: tiger_extra
+version: "1.0"
+sort: by_weight
+columns:
+  - text
+  - code
+  - weight
+...
+
+# 每行：词<TAB>编码<TAB>权重
+# 注意：Rime 词库是 UTF-8 + Tab 分隔，编辑器不要把 Tab 转成空格。
+# 示例：测试	ceshi	1

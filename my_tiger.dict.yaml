@@ -1,0 +1,11 @@
+# my_tiger.dict.yaml
+name: my_tiger
+version: "1.0"
+sort: by_weight
+use_preset_vocabulary: false
+
+import_tables:
+  - program/tiger          # 先用仓库自带码表
+  # - personal/tiger       # 换成完整/官方虎码码表
+  # - personal/tiger_extra # 个人加词
+...
